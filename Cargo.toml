@@ -1,0 +1,10 @@
+[workspace]
+members = ["engine", "app"]
+resolver = "3"
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 3

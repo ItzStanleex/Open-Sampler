@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Open Sampler: split a song into vocals and music</title>
+    <meta name="description" content="Free Windows app that splits any song or video into a vocal track and a music track, on your own computer." />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="demo.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <span class="brand">Open Sampler</span>
+      <nav>
+        <a href="https://github.com/ItzStanleex/Open-Sampler">Source on GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Split any song into vocals and music.</h1>
+        <p class="lead">A free Windows app. Drop in a song or a video, get two WAV files back. It runs on your own graphics card, so nothing gets uploaded anywhere.</p>
+        <div class="get">
+          <a class="button primary" href="https://github.com/ItzStanleex/Open-Sampler/releases/latest">Download for Windows</a>
+          <span class="fine">Windows 10 or 11, 17 MB installer. The AI models (933 MB) download once on first start.</span>
+        </div>
+        <img class="shot" src="media/split.gif" width="900" height="550" alt="Open Sampler splitting a song: the clip divides into a yellow vocal track and a blue music track from left to right." />
+      </section>
+
+      <section class="listen" aria-labelledby="listen">
+        <h2 id="listen">Hear it on a real song</h2>
+        <p>Thirty seconds split by Open Sampler. Switch either part off to hear the other one alone.</p>
+        <div class="demo">
+          <div class="heads">
+            <div class="head" data-stem="vocals">
+              <span>Vocals</span>
+              <button class="hear" type="button" aria-pressed="true" aria-label="Vocals on">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z" /><path class="on" d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10" /><path class="off" d="m13 8 4 4m0-4-4 4" /></svg>
+              </button>
+            </div>
+            <div class="head" data-stem="music">
+              <span>Music</span>
+              <button class="hear" type="button" aria-pressed="true" aria-label="Music on">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z" /><path class="on" d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10" /><path class="off" d="m13 8 4 4m0-4-4 4" /></svg>
+              </button>
+            </div>
+          </div>
+          <canvas id="wave" role="slider" tabindex="0" aria-label="Position in the clip" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"></canvas>
+          <div class="transport">
+            <button id="play" type="button" aria-label="Play">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path class="off" d="M6 3.5v13L16.5 10z" /><path class="on" d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z" /></svg>
+            </button>
+            <span id="time">0:00 / 0:30</span>
+          </div>
+        </div>
+        <p class="credit">
+          <a href="https://ccmixter.org/files/SackJo22/30285">Come Up For Air</a> by SackJo22, featuring Alex, Anchor Mejans, Snowflake and Magic Moon.
+          Licensed <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; this excerpt is cut and split into two parts.
+        </p>
+      </section>
+
+      <section class="how" aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <ol>
+          <li><strong>Drop a file in.</strong> MP3, WAV, FLAC, M4A, OGG, Opus, AIFF, or the sound of an MP4, MOV, MKV or WebM video.</li>
+          <li><strong>Two models do the work.</strong> One is trained to find the voice, the other to rebuild the music around it, so the beat keeps its highs where the singer comes in.</li>
+          <li><strong>Listen, then save.</strong> Mute either part while you play, then save one or both as 24-bit WAV, ready for a video editor.</li>
+        </ol>
+        <p>It speaks Czech, Slovak, English, Polish, German, French and Italian; you pick the language in the installer. Without a usable graphics card it falls back to the processor, which works but takes much longer.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Open source under the MIT licence. Vocal model: BS-RoFormer ep317 by viperx. Music model: BS-RoFormer HyperACE v2 by unwa. Both are downloaded from their authors' pages and keep their own terms.</p>
+    </footer>
+  </body>
+</html>

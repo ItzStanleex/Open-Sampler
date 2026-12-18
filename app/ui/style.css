@@ -1,0 +1,377 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("SchibstedGrotesk.ttf");
+  font-weight: 400 900;
+}
+
+:root {
+  --ground: #e4e6e7;
+  --text: #222527;
+  --quiet: #555b5f;
+  --control: #d2d5d7;
+  --control-hover: #c4c8cb;
+  --clip: #c0c5c8;
+  --clip-wave: #666d72;
+  --clip-hover: #b4babe;
+  --vocals: #efb93c;
+  --music: #78a9dd;
+  --muted: #cdd0d2;
+  --muted-wave: #989ea2;
+  --ink: #222527;
+  --playhead: #111314;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #2d3032;
+    --text: #eef0f1;
+    --quiet: #b2b8bc;
+    --control: #42474a;
+    --control-hover: #505659;
+    --clip: #484e52;
+    --clip-wave: #99a1a6;
+    --clip-hover: #525a5e;
+    --muted: #3c4144;
+    --muted-wave: #666d71;
+    --playhead: #ffffff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 20px;
+  padding: 20px 24px;
+  background: var(--ground);
+  color: var(--text);
+  font: 450 15px/1.45 "Schibsted Grotesk", "Segoe UI", sans-serif;
+  user-select: none;
+  cursor: default;
+  overflow: hidden;
+}
+
+/* Top: which song */
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+h1 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Middle: the clips */
+
+main {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+}
+
+.heads {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+#timeline {
+  position: relative;
+  min-width: 0;
+}
+
+#wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+}
+
+[data-state="done"] #wave {
+  cursor: text;
+}
+
+#drop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  border-radius: 8px;
+  background: var(--clip);
+  transition: background 160ms ease-out;
+}
+
+#drop p {
+  max-width: 44ch;
+}
+
+#drop .lead {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+#drop button {
+  margin-top: 16px;
+}
+
+.dragging #drop {
+  background: var(--vocals);
+  color: var(--ink);
+}
+
+/* Bottom: playback, messages, saving */
+
+footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 40px;
+}
+
+#transport {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#time {
+  min-width: 96px;
+  font-variant-numeric: tabular-nums;
+}
+
+#volume {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  color: var(--quiet);
+}
+
+#volume .wave {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+#level {
+  --fill: 100%;
+  width: 96px;
+  height: 20px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+}
+
+#level::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--text) var(--fill), var(--control) var(--fill));
+}
+
+#level::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  appearance: none;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform 120ms ease-out;
+}
+
+#level:hover::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+#level:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+#status {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--quiet);
+}
+
+#status.error {
+  color: var(--text);
+  font-weight: 600;
+}
+
+#bar {
+  flex: 0 1 180px;
+  height: 6px;
+  appearance: none;
+  border: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--control);
+}
+
+#bar::-webkit-progress-bar {
+  background: var(--control);
+}
+
+#bar::-webkit-progress-value {
+  background: var(--text);
+}
+
+/* Controls */
+
+button {
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--control);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 120ms ease-out;
+}
+
+button:hover {
+  background: var(--control-hover);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible,
+#wave:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.primary {
+  background: var(--text);
+  color: var(--ground);
+}
+
+.primary:hover {
+  background: var(--quiet);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  padding: 0;
+}
+
+svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.hear path + path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+[aria-pressed="true"] .off,
+[aria-pressed="false"] .on,
+#play:not(.playing) .on,
+#play.playing .off {
+  display: none;
+}
+
+[aria-pressed="true"].hear {
+  color: var(--ink);
+}
+
+[data-stem="vocals"] [aria-pressed="true"].hear {
+  background: var(--vocals);
+}
+
+[data-stem="music"] [aria-pressed="true"].hear {
+  background: var(--music);
+}
+
+.hear[aria-pressed="false"] {
+  color: var(--quiet);
+}
+
+/* What each state shows */
+
+[data-state="empty"] header,
+[data-state="empty"] .heads,
+body:not([data-state="empty"]) #drop,
+body:not([data-state="done"]) :is(.actions, #transport, #save-both) {
+  display: none;
+}
+
+[data-state="empty"] {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+[data-state="empty"] main {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-state="waiting"] .head {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

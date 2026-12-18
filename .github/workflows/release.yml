@@ -1,0 +1,59 @@
+name: Release
+
+# Publishing a release tagged v1.2 (or v1.2.0) builds the installer and attaches it to that release.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Take the version from the tag
+        if: github.event_name == 'release'
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          # Tauri needs three numbers: v1.2 becomes 1.2.0.
+          while [ "$(echo "$version" | tr -cd . | wc -c)" -lt 2 ]; do version="$version.0"; done
+          echo "Building $version"
+          sed -i "0,/^version = \".*\"/s//version = \"$version\"/" app/Cargo.toml
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch ONNX Runtime and the Visual C++ runtime
+        shell: pwsh
+        run: ./tools/fetch_runtime.ps1
+
+      - name: Build the installer
+        working-directory: app
+        run: npx --yes @tauri-apps/cli@2.13.1 build
+
+      - name: Name the installer
+        shell: bash
+        run: |
+          mkdir -p out
+          cp target/release/bundle/nsis/*-setup.exe "out/Open Sampler Setup ${VERSION:-dev}.exe"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: out/*.exe
+
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" out/*.exe --clobber

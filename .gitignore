@@ -1,0 +1,7 @@
+target/
+app/gen/
+node_modules/
+dist/
+runtime/
+out/
+*.exe

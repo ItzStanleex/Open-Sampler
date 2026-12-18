@@ -1,0 +1,63 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Open Sampler",
+  "identifier": "app.opensampler",
+  "build": {
+    "frontendDist": "ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Open Sampler",
+        "width": 1080,
+        "height": 660,
+        "minWidth": 720,
+        "minHeight": 480,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self'; font-src 'self'; img-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../runtime/": "./",
+      "model/": "model/"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "Czech",
+          "Slovak",
+          "English",
+          "Polish",
+          "German",
+          "French",
+          "Italian"
+        ],
+        "template": "installer/installer.nsi",
+        "displayLanguageSelector": true,
+        "customLanguageFiles": {
+          "Czech": "installer/lang/Czech.nsh",
+          "Slovak": "installer/lang/Slovak.nsh"
+        },
+        "installerHooks": "installer/hooks.nsh"
+      },
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      }
+    }
+  }
+}

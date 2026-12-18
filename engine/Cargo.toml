@@ -1,0 +1,14 @@
+[package]
+name = "engine"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+hound = "3.5"
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "load-dynamic", "webgpu", "api-27"] }
+realfft = "3"
+rubato = "5.1"
+audioadapter-buffers = "5"
+symphonia = { version = "0.6.1", features = ["all"] }
+symphonia-opus = "0.1"
