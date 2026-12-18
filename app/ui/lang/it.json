@@ -40,5 +40,7 @@
   "showInFolder": "Mostra nella cartella",
   "whereToSave": "Dove salvare voce e musica",
   "fileVocals": "voce",
-  "fileMusic": "musica"
+  "fileMusic": "musica",
+  "darkMode": "Passa alla modalità scura",
+  "lightMode": "Passa alla modalità chiara"
 }

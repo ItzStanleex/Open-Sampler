@@ -40,5 +40,7 @@
   "showInFolder": "Pokaż w folderze",
   "whereToSave": "Gdzie zapisać wokal i muzykę",
   "fileVocals": "wokal",
-  "fileMusic": "muzyka"
+  "fileMusic": "muzyka",
+  "darkMode": "Przełącz na tryb ciemny",
+  "lightMode": "Przełącz na tryb jasny"
 }

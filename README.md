@@ -12,7 +12,7 @@ Drop in a song or a video and the clip splits into a yellow vocal track and a bl
 
 It reads MP3, WAV, FLAC, M4A, AAC, OGG, Opus and AIFF, plus the sound from MP4, MOV, MKV and WebM videos. Songs can be up to 30 minutes long.
 
-The app is available in Czech, Slovak, English, Polish, German, French and Italian. You choose the language in the installer.
+The app is available in Czech, Slovak, English, Polish, German, French and Italian. You choose the language in the installer. It follows the Windows light or dark mode until you pick one with the button in the corner.
 
 | Dark | Light |
 | --- | --- |

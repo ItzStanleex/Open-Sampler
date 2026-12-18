@@ -4,12 +4,17 @@
     <meta charset="utf-8" />
     <meta name="color-scheme" content="light dark" />
     <title>Open Sampler</title>
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="main.js"></script>
   </head>
   <body data-state="empty">
     <header>
       <h1 id="name"></h1>
+      <button id="theme" class="icon" type="button">
+        <svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4" /><path d="M10 2.2v1.9M10 15.9v1.9M2.2 10h1.9M15.9 10h1.9M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M4.5 15.5l1.3-1.3M14.2 5.8l1.3-1.3" /></svg>
+        <svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.8 12.6A6.6 6.6 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4z" /></svg>
+      </button>
       <button id="change" type="button" data-t="change"></button>
     </header>
 

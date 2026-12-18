@@ -40,5 +40,7 @@
   "showInFolder": "Show in folder",
   "whereToSave": "Where to save vocals and music",
   "fileVocals": "vocals",
-  "fileMusic": "music"
+  "fileMusic": "music",
+  "darkMode": "Switch to dark mode",
+  "lightMode": "Switch to light mode"
 }

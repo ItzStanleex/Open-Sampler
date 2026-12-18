@@ -40,5 +40,7 @@
   "showInFolder": "Im Ordner zeigen",
   "whereToSave": "Wo sollen Gesang und Musik gespeichert werden",
   "fileVocals": "Gesang",
-  "fileMusic": "Musik"
+  "fileMusic": "Musik",
+  "darkMode": "Zum dunklen Modus wechseln",
+  "lightMode": "Zum hellen Modus wechseln"
 }

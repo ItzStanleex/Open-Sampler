@@ -21,7 +21,6 @@ export class Timeline {
     this.#canvas = canvas;
     this.#context = canvas.getContext("2d");
     new ResizeObserver(() => this.#draw()).observe(canvas);
-    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => this.#draw());
   }
 
   load(wave) {
@@ -48,6 +47,11 @@ export class Timeline {
   finish() {
     this.#cut = this.target = 1;
     this.#head = 0;
+    this.#draw();
+  }
+
+  /** Paints again, for example in new theme colors. */
+  redraw() {
     this.#draw();
   }
 

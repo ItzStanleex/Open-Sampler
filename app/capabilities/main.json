@@ -1,5 +1,14 @@
 {
   "identifier": "main",
-  "windows": ["main"],
-  "permissions": ["core:default", "core:window:allow-set-title", "dialog:allow-open", "dialog:allow-save", "opener:allow-reveal-item-in-dir"]
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "core:window:allow-set-title",
+    "dialog:allow-open",
+    "dialog:allow-save",
+    "opener:allow-reveal-item-in-dir",
+    "core:window:allow-set-theme"
+  ]
 }

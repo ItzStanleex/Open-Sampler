@@ -40,5 +40,7 @@
   "showInFolder": "Ukázať v priečinku",
   "whereToSave": "Kam uložiť vokál a hudbu",
   "fileVocals": "vokál",
-  "fileMusic": "hudba"
+  "fileMusic": "hudba",
+  "darkMode": "Prepnúť na tmavý režim",
+  "lightMode": "Prepnúť na svetlý režim"
 }

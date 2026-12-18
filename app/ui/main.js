@@ -5,6 +5,7 @@ const { invoke } = window.__TAURI__.core;
 const { listen } = window.__TAURI__.event;
 const { open, save } = window.__TAURI__.dialog;
 const { revealItemInDir } = window.__TAURI__.opener;
+const appWindow = window.__TAURI__.window.getCurrentWindow();
 
 const $ = (id) => document.getElementById(id);
 const AUDIO = ["mp3", "wav", "flac", "m4a", "aac", "ogg", "opus", "aiff", "aif", "caf", "mp4", "m4v", "mov", "mkv", "webm"];
@@ -256,6 +257,47 @@ function seek(seconds) {
 
 player.onend = drawTime;
 
+/* Theme: follows Windows until the button picks one */
+
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const root = document.documentElement;
+
+function labelTheme() {
+  $("theme").ariaLabel = $("theme").title = t(root.dataset.theme === "dark" ? "lightMode" : "darkMode");
+}
+
+function applyTheme(theme) {
+  root.classList.add("switching");
+  root.dataset.theme = theme;
+  timeline.redraw();
+  labelTheme();
+  // The window's title bar follows along.
+  appWindow.setTheme(theme).catch(() => {});
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("switching")));
+}
+
+$("theme").onclick = () => {
+  const theme = root.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("theme", theme);
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return applyTheme(theme);
+  }
+  const box = $("theme").getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(() => applyTheme(theme)).ready.then(() => {
+    root.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+      { duration: 520, easing: "cubic-bezier(0.3, 0, 0.1, 1)", pseudoElement: "::view-transition-new(root)" },
+    );
+  });
+};
+
+dark.addEventListener("change", () => {
+  if (!localStorage.getItem("theme")) applyTheme(dark.matches ? "dark" : "light");
+});
+
 const level = $("level");
 function setVolume() {
   player.volume = Number(level.value);
@@ -308,4 +350,6 @@ new MutationObserver(() => ($("wave").tabIndex = document.body.dataset.state ===
 });
 
 await loadLanguage();
+labelTheme();
+if (localStorage.getItem("theme")) appWindow.setTheme(root.dataset.theme).catch(() => {});
 prepareModel();
